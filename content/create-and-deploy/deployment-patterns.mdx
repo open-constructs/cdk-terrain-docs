@@ -42,9 +42,9 @@ The following examples demonstrate common deployment workflows for your CDKTN ap
 Connect your synthesized CDKTN configuration to a HCP Terraform workspace with the following steps:
 
 1. Add a pre-commit step in your CDKTN application that runs `cdktn synth`. This creates Terraform configuration files in the `cdktf.out/stacks/<stack-name>` directory.
-2. [Configure the VCS integration](/terraform/cloud-docs/workspaces/settings/vcs) for a HCP Terraform workspace to point to the directory with the synthesized configuration files. To deploy multiple independent stacks, configure one HCP Terraform workspace to point to the output directory for each stack.
+2. [Configure the VCS integration](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs) for a HCP Terraform workspace to point to the directory with the synthesized configuration files. To deploy multiple independent stacks, configure one HCP Terraform workspace to point to the output directory for each stack.
 
-Refer to [Automatic Run Triggering](/terraform/cloud-docs/workspaces/settings/vcs#automatic-run-triggering) in the HCP Terraform documentation for details about how to trigger Terraform runs from merges and commits.
+Refer to [Automatic Run Triggering](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs#automatic-run-triggering) in the HCP Terraform documentation for details about how to trigger Terraform runs from merges and commits.
 
 ### CDK Terrain GitHub Action
 
@@ -112,7 +112,7 @@ The [action README](https://github.com/cdktn-io/action#usage) has OpenTofu and T
 
 ### GitHub Actions CI and HCP Terraform
 
-Set the `TERRAFORM_CLOUD_TOKEN` environment variable to the [HCP Terraform API token](/terraform/cloud-docs/users-teams-organizations/api-tokens). This allows the CDKTN stacks `CloudBackend` to connect to HCP Terraform.
+Set the `TERRAFORM_CLOUD_TOKEN` environment variable to the [HCP Terraform API token](https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/api-tokens). This allows the CDKTN stacks `CloudBackend` to connect to HCP Terraform.
 
 You must create a job like this for every stack so that you can pass the stack name into `cdktn diff <stack name>`. None of the stacks can depend on each other because Terraform cannot reason about which stacks must be launched first to respect these dependencies.
 
@@ -219,7 +219,7 @@ If you have a general purpose CI like GitHub Actions or CircleCI configured, use
 - Terraform v1.0+
 - Any other languages you use for your CDKTN application
 
-<Warning>Auto-approved deployments skip the option to review planned changes to your infrastructure before Terraform applies them. Minimize risk of unpredictable infrastructure changes and configuration drift by making sure that no one can change your infrastructure outside of your automated build pipeline. Refer to [Non-Interactive Workflows](/terraform/cloud-docs/run/cli#non-interactive-workflows) for details.</Warning>
+<Warning>Auto-approved deployments skip the option to review planned changes to your infrastructure before Terraform applies them. Minimize risk of unpredictable infrastructure changes and configuration drift by making sure that no one can change your infrastructure outside of your automated build pipeline. Refer to [Non-Interactive Workflows](https://developer.hashicorp.com/terraform/cloud-docs/run/cli#non-interactive-workflows) for details.</Warning>
 
 <Note>To ensure your CI runner's Terraform or OpenTofu binary matches the versions your project supports, set [`validateInstalledBinary`](/create-and-deploy/configuration-file#validate-the-installed-binary) to `true` in `cdktf.json`. `cdktn diff`, `deploy`, and `destroy` then fail fast if the installed binary falls outside your declared [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes).</Note>
 

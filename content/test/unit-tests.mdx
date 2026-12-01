@@ -219,7 +219,7 @@ describe("Unit testing using snapshots", () => {
 
 You can produce invalid Terraform configuration if you are using escape hatches in your CDK Terrain application. You may use an escape hatch when setting up a [remote backend](/concepts/remote-backends) or when [overriding resource attributes](/concepts/resources#escape-hatch)
 
-To test this, you can assert that [`terraform validate`](/terraform/cli/commands/validate) or [`terraform plan`](/terraform/cli/commands/plan) run successfully on all or part of your application before running `cdktn plan` or `cdktn deploy`.
+To test this, you can assert that [`terraform validate`](https://developer.hashicorp.com/terraform/cli/commands/validate) or [`terraform plan`](https://developer.hashicorp.com/terraform/cli/commands/plan) run successfully on all or part of your application before running `cdktn plan` or `cdktn deploy`.
 
 Currently only Typescript is capable of testing for successful plans, while all languages are capable of testing for validity of the Terraform produced.
 
