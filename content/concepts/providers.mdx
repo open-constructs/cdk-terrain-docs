@@ -593,7 +593,7 @@ Caching prevents CDK Terrain from re-downloading providers between each CLI comm
 
 ### Set the Caching Directory
 
-Refer to the Terraform documentation about [how to configure your plugin cache](/terraform/cli/config/config-file#provider-plugin-cache). Otherwise, CDKTN automatically sets the `TF_PLUGIN_CACHE_DIR` environment variable to `$HOME/.terraform.d/plugin-cache` when you use `cdktn` cli commands.
+Refer to the Terraform documentation about [how to configure your plugin cache](https://developer.hashicorp.com/terraform/cli/config/config-file#provider-plugin-cache). Otherwise, CDKTN automatically sets the `TF_PLUGIN_CACHE_DIR` environment variable to `$HOME/.terraform.d/plugin-cache` when you use `cdktn` cli commands.
 
 To disable this behavior, set `CDKTF_DISABLE_PLUGIN_CACHE_ENV` to a non null value, like `CDKTF_DISABLE_PLUGIN_CACHE_ENV=1`. You may want to do this when a different cache directory is configured via a `.terraformrc` configuration file.
 
@@ -601,7 +601,7 @@ To disable this behavior, set `CDKTF_DISABLE_PLUGIN_CACHE_ENV` to a non null val
 
 Terraform needs to know the location of local providers to enable CDKTN to generate the appropriate type bindings. You can configure this in two ways:
 
-- [Implied Local Mirrors](/terraform/cli/config/config-file#implied-local-mirror-directories)
-- [Development Overrides](/terraform/cli/config/config-file#development-overrides-for-provider-developers)
+- [Implied Local Mirrors](https://developer.hashicorp.com/terraform/cli/config/config-file#implied-local-mirror-directories)
+- [Development Overrides](https://developer.hashicorp.com/terraform/cli/config/config-file#development-overrides-for-provider-developers)
 
 Once configured properly, you can reference these providers in the `cdktf.json` file the same way that you reference providers from the Terraform Registry. Refer to the [project configuration documentation](/create-and-deploy/configuration-file) for more details about the `cdktf.json` specification.

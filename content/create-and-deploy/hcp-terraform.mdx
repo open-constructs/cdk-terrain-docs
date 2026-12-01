@@ -11,7 +11,7 @@ This page explains how to connect HCP Terraform / Terraform Enterprise to your C
 
 ## What are HCP Terraform and Terraform Enterprise?
 
-CDKTN supports [HCP Terraform](https://cloud.hashicorp.com/products/terraform) and [Terraform Enterprise](/terraform/enterprise).
+CDKTN supports [HCP Terraform](https://cloud.hashicorp.com/products/terraform) and [Terraform Enterprise](https://developer.hashicorp.com/terraform/enterprise).
 
 HCP Terraform is a SaaS application that runs Terraform in a stable, remote environment and securely stores state and secrets. It includes a user interface that helps you better understand your Terraform operations and resources, allows you to define role-based access controls, and offers a private registry for sharing [modules](/concepts/modules) and [providers](/concepts/providers). HCP Terraform also integrates with the Terraform CLI and connects to common version control systems (VCS) like GitHub, GitLab, and Bitbucket. When you connect a HCP Terraform workspace to a VCS repository, new commits and changes can automatically trigger Terraform plans. HCP Terraform also offers an API, allowing you to integrate it into existing workflows.
 
@@ -25,7 +25,7 @@ Other benefits of HCP Terraform and Terraform Enterprise include the ability to 
 
 ## Set up CDKTN with HCP Terraform / Terraform Enterprise
 
-After you sign up for a [HCP Terraform Account](https://app.terraform.io/public/signup/account) / create an account in your Terraform Enterprise instance, you must connect your CDKTN project to one or more [workspaces](/terraform/cloud-docs/workspaces).
+After you sign up for a [HCP Terraform Account](https://app.terraform.io/public/signup/account) / create an account in your Terraform Enterprise instance, you must connect your CDKTN project to one or more [workspaces](https://developer.hashicorp.com/terraform/cloud-docs/workspaces).
 
 Workspaces function like working directories for distinct Terraform configurations and are associated with a Terraform configuration and its state file. They can also contain variables that you can use to manage credentials.
 
@@ -33,7 +33,7 @@ Workspaces can have one of three workflows that determine how HCP Terraform / En
 
 ### CLI-driven Workflow
 
-You can configure the HCP Terraform [CLI-driven workflow](/terraform/cloud-docs/run/cli) for both new and existing CDKTN projects. This workflow lets you run CDKTN CLI commands to deploy your application and run Terraform operations remotely on HCP Terraform / Enterprise.
+You can configure the HCP Terraform [CLI-driven workflow](https://developer.hashicorp.com/terraform/cloud-docs/run/cli) for both new and existing CDKTN projects. This workflow lets you run CDKTN CLI commands to deploy your application and run Terraform operations remotely on HCP Terraform / Enterprise.
 
 #### Connect New CDKTN Projects
 
@@ -75,11 +75,11 @@ First use `cdktn login` to log into HCP Terraform or your Terraform Enterprise i
 
 1. Run `cdktn init` without passing the `--local` flag. This creates a new template CDKTN project for your chosen programming language. It will be the basis for a new application with the necessary file structure for you to start defining infrastructure. If you're using Terraform Enterprise, you must also pass the `--tfe-hostname` flag with the hostname of your enterprise instance.
 2. Choose a project language and provide a project name and description.
-3. Select a HCP Terraform organization and a name for your workspace. CDKTN will create a [CloudBackend](/terraform/cli/cloud/settings#the-cloud-block) in your project.
+3. Select a HCP Terraform organization and a name for your workspace. CDKTN will create a [CloudBackend](https://developer.hashicorp.com/terraform/cli/cloud/settings#the-cloud-block) in your project.
 4. You can choose whether to send crash reports to the CDKTN team and select the providers you want to use.
 
 CDKTN creates both a scaffolded project in your chosen language and a new HCP Terraform workspace on first apply. Your project is connected to the workspace and you can begin using CDKTN and HCP Terraform together.
-By default, the workspace is set to Remote execution mode, which means Terraform runs remotely on HCP Terraform / Enterprise. If you want Terraform to run locally, you need to set the workspace to [Local Execution mode](/terraform/cloud-docs/workspaces/settings#execution-mode).
+By default, the workspace is set to Remote execution mode, which means Terraform runs remotely on HCP Terraform / Enterprise. If you want Terraform to run locally, you need to set the workspace to [Local Execution mode](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings#execution-mode).
 
 #### Connect Existing CDKTN Projects
 
@@ -128,7 +128,7 @@ For existing projects, do the following:
 
 3. Run `cdktn login` / `cdktn login --tfe-hostname=tfe.my-company.com` and log in to HCP Terraform / Enterprise.
 
-Your CDKTN application is connected to the HCP Terraform / Enterprise workspace you specified in the `RemoteBackend`. You must set the workspace to [Remote Execution mode](/terraform/cloud-docs/workspaces/settings#execution-mode) if you want to store state and run Terraform operations remotely.
+Your CDKTN application is connected to the HCP Terraform / Enterprise workspace you specified in the `RemoteBackend`. You must set the workspace to [Remote Execution mode](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings#execution-mode) if you want to store state and run Terraform operations remotely.
 
 ### VCS-driven Workflow
 
@@ -136,9 +136,9 @@ Check your synthesized code into version control and connect your HCP Terraform 
 
 ## Managing Variables and Secrets
 
-HCP Terraform / Terraform Enterprise [variables](/terraform/cloud-docs/workspaces/variables) let you define the variables and secrets that Terraform uses during remote operations. You can set variables specifically for each workspace or you can create variable sets to reuse the same variables across multiple workspaces. For example, you could define a variable set of provider credentials and automatically apply it to all of the workspaces using that provider.
+HCP Terraform / Terraform Enterprise [variables](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/variables) let you define the variables and secrets that Terraform uses during remote operations. You can set variables specifically for each workspace or you can create variable sets to reuse the same variables across multiple workspaces. For example, you could define a variable set of provider credentials and automatically apply it to all of the workspaces using that provider.
 
-To use variables, set your workspace to [Remote Execution Mode](/terraform/cloud-docs/workspaces/settings#execution-mode). Terraform can only access workspace variables when executing remotely on HCP Terraform / Enterprise.
+To use variables, set your workspace to [Remote Execution Mode](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings#execution-mode). Terraform can only access workspace variables when executing remotely on HCP Terraform / Enterprise.
 
 2. Use the `TerraformVariable` construct to declare variables in your CDKTN application. This creates an undefined [Terraform input variable](https://developer.hashicorp.com/terraform/language/values/variables). The following example demonstrates how to create a `TerraformVariable` called `my-var`.
 
@@ -163,7 +163,7 @@ To use variables, set your workspace to [Remote Execution Mode](/terraform/cloud
    }
    ```
 
-3. Add variables that you declared in your CDKTN application to your HCP Terraform / Enterprise workspace. Refer to [Add a Variable](/terraform/cloud-docs/workspaces/variables/managing-variables#add-a-variable) for details. This lets Terraform access the value during operations.
+3. Add variables that you declared in your CDKTN application to your HCP Terraform / Enterprise workspace. Refer to [Add a Variable](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/variables/managing-variables#add-a-variable) for details. This lets Terraform access the value during operations.
 
 ### Variable Return Values
 
@@ -179,6 +179,6 @@ To run HCP Terraform / Terraform Enterprise in a CI workflow, you can either use
 
 <Tip>Refer to [HCP Terraform pricing](https://www.hashicorp.com/products/terraform/pricing) for more information about Sentinel policies and run tasks.</Tip>
 
-You can define [Sentinel policies](/terraform/cloud-docs/policy-enforcement) for one or multiple HCP Terraform workspaces to ensure that your infrastructure follows company-wide security standards and best practices. You can use Sentinel policies with CDKTN if HCP Terraform is configured as a [Remote Backend](/concepts/remote-backends).
+You can define [Sentinel policies](https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement) for one or multiple HCP Terraform workspaces to ensure that your infrastructure follows company-wide security standards and best practices. You can use Sentinel policies with CDKTN if HCP Terraform is configured as a [Remote Backend](/concepts/remote-backends).
 
-You can also use [Run Tasks](/terraform/cloud-docs/workspaces/settings/run-tasks) to directly integrate third-party tools and services at certain stages in the HCP Terraform run lifecycle. HCP Terraform uses the status response from the third-party tool to determine if a run should proceed.
+You can also use [Run Tasks](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/run-tasks) to directly integrate third-party tools and services at certain stages in the HCP Terraform run lifecycle. HCP Terraform uses the status response from the third-party tool to determine if a run should proceed.

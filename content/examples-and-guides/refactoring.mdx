@@ -192,7 +192,7 @@ $ cd cdktf.out/stacks/refactoring-example
 $ terraform state mv module.my-module module.my-new-module
 ```
 
-For further details on the `terraform state mv` command refer to the [Terraform documentation](/terraform/cli/commands/state/mv).
+For further details on the `terraform state mv` command refer to the [Terraform documentation](https://developer.hashicorp.com/terraform/cli/commands/state/mv).
 
 ## Moving Resources From One Stack To Another
 
@@ -252,7 +252,7 @@ refactoring-example-stack-move-2    # aws_s3_bucket.my-other-bucket (my-other-bu
 ...
 ```
 
-To preserve the state of the resource, you must move it from one stack to another. You can use [`terraform import`](/terraform/cli/commands/import) and [`terraform state rm`](/terraform/cli/commands/state/rm) to move the resource's state. First we need to find the Terraform name of the Resource in the old stack.
+To preserve the state of the resource, you must move it from one stack to another. You can use [`terraform import`](https://developer.hashicorp.com/terraform/cli/commands/import) and [`terraform state rm`](https://developer.hashicorp.com/terraform/cli/commands/state/rm) to move the resource's state. First we need to find the Terraform name of the Resource in the old stack.
 
 ```shell-session
 $ cat cdktf.out/stacks/refactoring-example-stack-move-1/cdk.tf.json | jq '.resource.aws_s3_bucket'
@@ -287,7 +287,7 @@ $ cat cdktf.out/stacks/refactoring-example-stack-move-2/cdk.tf.json | jq '.resou
 }
 ```
 
-We need to find the id of the resource, we can use the `terraform state show` command to find it. The id is depenendent on the resource being imported, see [the import docs](/terraform/cli/commands/import#usage) for more details. We need to run these commands in the directory of the stack we are importing the resource from.
+We need to find the id of the resource, we can use the `terraform state show` command to find it. The id is depenendent on the resource being imported, see [the import docs](https://developer.hashicorp.com/terraform/cli/commands/import#usage) for more details. We need to run these commands in the directory of the stack we are importing the resource from.
 
 ```shell-session
 $ cd cdktf.out/stacks/refactoring-example-stack-move-1/
