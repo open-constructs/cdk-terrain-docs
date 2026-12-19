@@ -79,7 +79,7 @@ You can declare providers and modules using either JSON or a string with the for
 
 ### Module Source
 
-- For modules on the Terraform Registry, provide the the full registry namespace. For example, to define the [AWS VPC module](https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws/latest): `terraform-aws-modules/vpc/aws@ ~> 3.2.0`.
+- For modules on the Terraform Registry, provide the full registry namespace. For example, to define the [AWS VPC module](https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws/latest): `terraform-aws-modules/vpc/aws@ ~> 3.2.0`.
 
 - For local modules, please use the object format to ensure that CDKTN can properly name the generated classes.
 
@@ -221,7 +221,7 @@ The following example synthesizes the JSON Terraform configuration into `my-work
 
 ### Build Providers
 
-With the following `terraformProviders` configuration, a `cdktn get` builds the latest AWS provider within the 2.X version range. CDKTN saves the generated code in in `.gen` by default. You can adjust this behavior with `codeMakerOutput`. Refer to the other examples on this page.
+With the following `terraformProviders` configuration, a `cdktn get` builds the latest AWS provider within the 2.X version range. CDKTN saves the generated code in `.gen` by default. You can adjust this behavior with `codeMakerOutput`. Refer to the other examples on this page.
 
 ```json
 {
