@@ -359,6 +359,38 @@ deployment.NewDeployment(stack, jsii.String("nginx-deployment"), &deployment.Dep
 
 </CodeGroup>
 
+### Explicit Dependencies
+
+When Terraform cannot infer a dependency from a reference, you can declare it with the [`depends_on` meta-argument](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on). Pass the constructs to depend on in the `dependsOn` option of the resource configuration, or call the experimental `addDependsOn` method to add a dependency after the resource is created. `addDependsOn` is available on resources, data sources, ephemeral resources, and modules, and accepts any construct that can be depended on, such as another resource, data source, or module. Because the `dependsOn` property of a created resource is typed as a list of strings, `addDependsOn` is how you add a dependency on a construct after construction in Java, Python, C#, and Go.
+
+The following example makes the topic depend on the table from the [escape hatch examples](#escape-hatch).
+
+<CodeGroup>
+
+```ts TypeScript
+topic.addDependsOn(table);
+```
+
+```java Java
+topic.addDependsOn(table);
+```
+
+```python Python
+topic.add_depends_on(table)
+```
+
+```csharp C#
+topic.AddDependsOn(table);
+```
+
+```go Go
+topic.AddDependsOn(table)
+```
+
+</CodeGroup>
+
+`addDependsOn` appends the Terraform address of the construct, such as `aws_dynamodb_table.example`, to the resource's `dependsOn` property, after any entries already there. The `dependsOn` property itself holds Terraform addresses as strings, or tokens that resolve to them. If it contains anything else, such as a construct assigned to it directly, `cdktn synth` fails with an error that names the resource and the position of the invalid entry. Use `addDependsOn` instead of assigning constructs to the property.
+
 ## Refactoring & Renaming Resources
 
 When working with your infrastructure definitions and the need arises to refactor or rename resources without destroying and recreating them, you can leverage the `moveTo` function like so:
