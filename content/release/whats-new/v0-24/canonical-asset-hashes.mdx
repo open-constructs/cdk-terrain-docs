@@ -57,6 +57,12 @@ directory enumeration order — so the canonical archive hash corresponds
 one-to-one with the emitted bytes, and zip-based checksums (such as
 `filebase64sha256` on the archive) are stable across machines.
 
+<Note>
+  Since v0.25.1, the hash covers the target of a symlink inside the asset as a
+  path relative to the asset's root, and archives reject links to targets
+  outside the asset. See [Symlinks](/concepts/assets#symlinks).
+</Note>
+
 ## Enabling the flag
 
 Projects created with `cdktn init` get the flag automatically. Existing

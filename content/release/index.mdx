@@ -12,39 +12,37 @@ with breaking changes have an upgrade guide. The
 [CHANGELOG on GitHub](https://github.com/open-constructs/cdk-terrain/blob/main/CHANGELOG.md)
 lists every bug fix, feature, and deprecation.
 
-## Latest: v0.25 (2026-10-27)
+## Latest: v0.25.3 (2026-12-19)
 
-v0.25 is a breaking release. Read the
-[v0.25 release notes](/release/whats-new/v0-25) for every change, and follow
-the [v0.25 upgrade guide](/release/upgrade-guide-v0-25) to upgrade from v0.24.
+v0.25.3 is a patch release of v0.25. Read what
+[v0.25.1 to v0.25.3](/release/whats-new/v0-25/patch-releases) added, including
+the behavior changes to check. If you're upgrading from v0.24, v0.25 has
+breaking changes: read the [v0.25 release notes](/release/whats-new/v0-25) and
+follow the [v0.25 upgrade guide](/release/upgrade-guide-v0-25).
 
-**Synthesis validates against your declared targets only.** Moved blocks,
-import blocks, `terraform_data`, and the `cloud` backend are checked against
-the `targetVersions` in `cdktf.json`, and synthesis no longer runs the
-Terraform or OpenTofu binary. A project that declares a Terraform floor below
-a feature's minimum now fails synthesis.
-[Learn more](/release/whats-new/v0-25/synth-time-validation).
+**OpenTofu state and plan encryption.** The `OpenTofuEncryption` construct
+encrypts a stack's state and plan files, with a passphrase or a key from a
+service such as AWS KMS.
+[Learn more](/concepts/state-encryption).
 
-**Asset staging and bundling.** `TerraformAsset` can exclude files, fold
-extra inputs into its hash, and run a bundler that builds the source into a
-directory or a single-file artifact before it's staged.
-[Learn more](/release/whats-new/v0-25/asset-pipeline).
+**OpenTofu without extra setup.** A project that targets only OpenTofu runs
+`tofu` on its own. You can also pass `--binary`, or choose the target with
+`cdktn init --target`.
+[Learn more](/cli-reference/cli-configuration#choose-terraform-or-opentofu).
 
-**Registry-aware provider resolution.** A project that targets only OpenTofu
-resolves providers, versions, and generated documentation links from the
-OpenTofu Registry, without fully qualified provider sources.
-[Learn more](/release/whats-new/v0-25/registry-resolution).
+**Ephemeral input variables.** Set `ephemeral` on a `TerraformVariable` to
+keep its value out of the plan and state files.
+[Learn more](/concepts/variables-and-outputs#define-ephemeral-input-variables).
 
-**Usage metrics with consent.** The CLI no longer contacts HashiCorp
-Checkpoint. It reports aggregated usage metrics to the CDKTN project's
-Sentry, behind a new `sendUsageTelemetry` flag in `cdktf.json`.
-[Learn more](/release/whats-new/v0-25/usage-telemetry).
+**Keep real objects on destroy.** With `destroy: false` in its `lifecycle`, a
+resource leaves state when it's destroyed or replaced, but the real object
+stays.
+[Learn more](/concepts/resources#keep-the-real-object-on-destroy).
 
-**New TypeScript defaults and a Node.js 22.23.4 minimum.** The CLI requires
-Node.js 22.23.4 or later. A new `typescript-pnpm` template manages the
-project with pnpm, the TypeScript template runs on tsx and TypeScript 6, and
-Yarn is deprecated.
-[Learn more](/release/whats-new/v0-25#typescript-pnpm-template).
+**Your declared versions are enforced.** CDKTN writes `required_version` from
+the `targetVersions` in `cdktf.json`, so Terraform and OpenTofu refuse to run
+outside them.
+[Learn more](/create-and-deploy/configuration-file#write-required_version-from-targetversions).
 
 ## Feature Flags
 
@@ -58,6 +56,7 @@ that release tells you what changes.
 | Flag                              | Behavior when enabled                                                                                                                     |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `canonicalAssetHashes`            | Asset hashes cover every property of the emitted asset — file names, permission bits, symlink targets, and empty directories — so any change to the asset changes its hash and path. [Learn more](/release/whats-new/v0-24/canonical-asset-hashes). |
+| `escapeLiteralTemplateKeys`       | Literal `${...}` and `%{...}` text in map keys is escaped instead of evaluated by Terraform. Added in v0.25.3. [Learn more](/concepts/tokens#literal-template-sequences-in-map-keys). |
 | `failOnConstructsOutsideOfStacks` | Synthesis throws if constructs are scoped directly to the `App` instead of a `TerraformStack`.                                            |
 
 To opt in on an existing project, set the flags to `"true"` in `cdktf.json`:
@@ -66,6 +65,7 @@ To opt in on an existing project, set the flags to `"true"` in `cdktf.json`:
 {
   "context": {
     "canonicalAssetHashes": "true",
+    "escapeLiteralTemplateKeys": "true",
     "failOnConstructsOutsideOfStacks": "true"
   }
 }
@@ -73,6 +73,9 @@ To opt in on an existing project, set the flags to `"true"` in `cdktf.json`:
 
 ## Earlier Releases
 
+- [v0.25.0](/release/whats-new/v0-25): validation against declared targets
+  only, asset staging and bundling, registry-aware provider resolution, usage
+  metrics with consent, and a Node.js 22.23.4 minimum.
 - [v0.24](/release/whats-new/v0-24): function validation on by default, a
   Node.js 22.19 minimum, symlink-preserving assets, canonical asset hashes,
   and ephemeral resources, provider-defined functions, and write-only

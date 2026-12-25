@@ -21,6 +21,13 @@ assets that don't use the new options behave as before.
 The `cdktn` package ships the extension interface but no bundler. You write
 your own `IAssetBundler` or use one from a separate package.
 
+<Note>
+  v0.25.1 changed when bundlers run and how symlinks are stored. See
+  [Rebuilding Bundled Assets](/concepts/assets#rebuilding-bundled-assets),
+  [Assets and Stack Selection](/concepts/assets#assets-and-stack-selection),
+  and [Symlinks](/concepts/assets#symlinks).
+</Note>
+
 ## New `TerraformAsset` options
 
 | Option           | What it does                                                                                                                                      |
@@ -46,6 +53,13 @@ returns a `BundleResult`:
   file.
 - `BundleResult.declined()`: the bundler can't run here. Inside a
   `ChainBundler`, the next bundler gets a turn.
+
+Since v0.25.1, `options.originalSource` is the absolute path of the asset's
+source before exclusions. It differs from `options.source` only when a
+directory asset uses `exclude` or `ignoreStrategy`. Read the build's inputs from
+`source`, and use `originalSource` to find what lies around them, such as
+`node_modules` or a lock file. The asset hash doesn't cover files that you read
+only through `originalSource`, so add them to the `bundlerKey` or `extraHash`.
 
 `ChainBundler.of(...)` tries bundlers in order until one runs, for example a
 local build first and a Docker build as the fallback. `BundlerKey` builds the
@@ -108,7 +122,8 @@ app.synth();
 ```
 
 With the default `SOURCE` hashing, the build runs during synthesis and the
-hash covers the source plus the `bundlerKey`. With `AssetHashType.OUTPUT`, the
+hash covers the source plus the `bundlerKey`. Since v0.25.1, the build is
+skipped while the hash is unchanged. With `AssetHashType.OUTPUT`, the
 build runs when you create the asset, and the hash covers what the bundler
 produced. Use `OUTPUT` when the bundlers in a chain can produce different
 output for the same source.
