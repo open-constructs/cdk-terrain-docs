@@ -223,6 +223,8 @@ To test this, you can assert that [`terraform validate`](https://developer.hashi
 
 Currently only Typescript is capable of testing for successful plans, while all languages are capable of testing for validity of the Terraform produced.
 
+The matchers run the binary in the `TERRAFORM_BINARY_NAME` environment variable. If it isn't set, they run `tofu` when the [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes) in your `cdktf.json` declare only `opentofu`, and `terraform` otherwise.
+
 <CodeGroup>
 
 ```ts TypeScript

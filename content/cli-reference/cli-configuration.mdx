@@ -6,7 +6,7 @@ description: Install and configure the CDKTN Command Line Interface.
 
 The CDK Terrain (CDKTN) CLI allows you to initialize a new CDKTN project, adjust project settings, synthesize your infrastructure into Terraform configuration files, deploy your CDKTN application, and more. You can also use some Terraform CLI commands like `terraform apply` and `terraform destroy` directly, but we recommend using the available [`cdktn cli` commands](/cli-reference/commands) where possible.
 
-<Tip>CDKTN works with both Terraform and OpenTofu. To use OpenTofu, set the `TERRAFORM_BINARY_NAME=tofu` environment variable. Refer to [Environment Variables](/create-and-deploy/environment-variables) for details.</Tip>
+<Tip>CDKTN works with both Terraform and OpenTofu. Refer to [Choose Terraform or OpenTofu](#choose-terraform-or-opentofu) for how the CLI picks the binary it runs.</Tip>
 
 ## Install
 
@@ -42,19 +42,37 @@ Commands:
 Options:
   --version                   Show version number                                                                                                                                                                  [boolean]
   --disable-plugin-cache-env  Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env CDKTF_DISABLE_PLUGIN_CACHE_ENV. [boolean] [default: false]
+  --binary                    The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to tofu when
+                              targetVersions declares only opentofu, then to terraform.                                                                                                            [string]
   --log-level                 Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                                                                                 [string]
   -h, --help                  Show help                                                                                                                                                                            [boolean]
 
 Options can be specified via environment variables with the "CDKTF_" prefix (e.g. "CDKTF_OUTPUT")
 ```
 
+### Colored Output
+
+The CLI turns off color in Terraform's output when standard output isn't a terminal, such as when you pipe it to a file. To keep color there, pass `--no-color=false` to `diff`, `deploy`, or `destroy`, or set `FORCE_COLOR=1`.
+
+
 ### CI Environment
 
 If you are running the CLI in an automated environment, you can force the dynamic CLI output rendering to be static by setting the `CI` environment variable to `true`.
 
+## Choose Terraform or OpenTofu
+
+The CLI runs the first of these that is set:
+
+1. The `--binary` option, or the `CDKTF_BINARY` environment variable. For example, `cdktn deploy --binary tofu`.
+2. The `TERRAFORM_BINARY_NAME` environment variable.
+3. `tofu`, if the [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes) in your `cdktf.json` declare only `opentofu`.
+4. `terraform`.
+
+A project that targets only OpenTofu therefore needs no environment variable. A project that declares both products, or no `targetVersions`, runs `terraform` unless you name a binary. For a new project, set the target with [`cdktn init --target`](/cli-reference/commands#init).
+
 ## Configuration File
 
-You can configure the behavior of the Terraform CDK CLI by modifying the `cdktf.json` file in your project root directory. Refer to the [cdktf.json documentation](/create-and-deploy/configuration-file) for more detail on how you can supply custom configuration settings for your application. You can also declare the Terraform and OpenTofu versions your project targets and optionally have `diff`, `deploy`, and `destroy` verify the installed binary against them; see [Declare Target Runtimes](/create-and-deploy/configuration-file#declare-target-runtimes).
+You can configure the behavior of the Terraform CDK CLI by modifying the `cdktf.json` file in your project root directory. Refer to the [cdktf.json documentation](/create-and-deploy/configuration-file) for more detail on how you can supply custom configuration settings for your application. You can also declare the Terraform and OpenTofu versions your project targets and optionally have `diff`, `deploy`, `destroy`, and `output` verify the installed binary against them; see [Declare Target Runtimes](/create-and-deploy/configuration-file#declare-target-runtimes).
 
 ## Telemetry
 
