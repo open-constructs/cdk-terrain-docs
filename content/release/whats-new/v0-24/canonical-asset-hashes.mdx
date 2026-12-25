@@ -36,7 +36,7 @@ everything that affects the emitted artifact — entry type, permission bits,
 relative path, payload size, and payload — in sorted order. Symlinks are
 framed by their metadata and target instead of being followed. Concretely:
 
-- File renames, permission changes, file/symlink swaps, symlink retargeting,
+- File renames, permission changes, file/symlink swaps, symlink target changes,
   and entry-boundary shifts all change the hash.
 - Empty directories are part of the hash for `FILE` and `DIRECTORY` assets,
   where they are materialized in the output. They are excluded for `ARCHIVE`
@@ -52,8 +52,8 @@ framed by their metadata and target instead of being followed. Concretely:
 
 Independent of the flag, `ARCHIVE` assets are now emitted with sorted entry
 ordering. Combined with the already-pinned entry timestamps, the same source
-tree produces byte-identical zip files regardless of the filesystem's
-directory enumeration order — so the canonical archive hash corresponds
+tree produces byte-identical zip files regardless of the directory
+enumeration order of the filesystem — so the canonical archive hash corresponds
 one-to-one with the emitted bytes, and zip-based checksums (such as
 `filebase64sha256` on the archive) are stable across machines.
 

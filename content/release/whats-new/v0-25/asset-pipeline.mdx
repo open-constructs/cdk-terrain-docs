@@ -157,7 +157,7 @@ Pass it as `ignoreStrategy` on `TerraformAsset`.
   content. It takes a `sourcePath`, an `IAssetPackaging`, and the hashing,
   exclusion, and bundler options above.
 - `AssetPackaging.FILE`, `AssetPackaging.DIRECTORY`, and `AssetPackaging.ZIP`
-  are the built-in packagings. `IAssetPackaging` lets you add your own format.
+  are the built-in packaging formats. `IAssetPackaging` lets you add your own.
 - `AssetHash.of()` computes an asset's content hash without staging it.
 - The `cdktn:assetHashSalt` context key adds a salt to every asset hash in the
   app.

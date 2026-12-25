@@ -2,11 +2,11 @@
 title: Assets - CDK Terrain
 sidebarTitle: Assets
 description: >-
-  Asset constructs manage assets for resources that need them, such as
-  template_file, S3 bucket objects, or Lambda function archive files.
+  Asset constructs manage assets for resources that need them, such as the
+  template file data source, S3 bucket objects, or Lambda function archive files.
 ---
 
-In CDK Terrain (CDKTN) v0.4+, asset constructs can manage assets for resources that need them, such as template_file, S3 bucket objects, or Lambda function archive files. You can use Terraform assets to move existing files or directories into your CDKTN application so that you can use them in resource definitions.
+In CDK Terrain (CDKTN) v0.4+, asset constructs can manage assets for resources that need them, such as `template_file`, S3 bucket objects, or Lambda function archive files. You can use Terraform assets to move existing files or directories into your CDKTN application so that you can use them in resource definitions.
 
 Assets are especially useful for:
 
@@ -251,7 +251,7 @@ Assets support both absolute and relative paths. Relative paths are always consi
 
 Each asset exposes an `assetHash`, and the hash is part of the synthesized `path`. When the asset's contents change, the hash — and therefore the path — changes, so resources referencing the asset pick up the new version. You can pass a fixed `assetHash` in the `TerraformAsset` configuration to control this yourself, for example to avoid updates from files that change on every build.
 
-With the `canonicalAssetHashes` feature flag enabled, the hash covers everything that affects the emitted asset: file contents, names, permission bits, symlink targets, and — for directory assets — empty directories. Renaming a file, making a script executable, or retargeting a symlink each produce a new hash and asset path. For `ARCHIVE` assets the hash corresponds exactly to the emitted zip file.
+With the `canonicalAssetHashes` feature flag enabled, the hash covers everything that affects the emitted asset: file contents, names, permission bits, symlink targets, and — for directory assets — empty directories. Renaming a file, making a script executable, or pointing a symlink at a different target each produce a new hash and asset path. For `ARCHIVE` assets the hash corresponds exactly to the emitted zip file.
 
 Projects created with `cdktn init` have the flag enabled. Existing projects can opt in via `cdktf.json`:
 

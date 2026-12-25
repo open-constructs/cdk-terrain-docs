@@ -151,7 +151,7 @@ func NewFunctionsStack(scope constructs.Construct, name string) cdktn.TerraformS
 
 ### Property Access Helpers
 
-To access nested properties from untyped objects or other datasources that return a dynamic datatype, use the Terraform function `lookup` or, for nested access, the function "Fn.lookupNested()" which is a function offered by CDKTN that allows to avoid nesting `Fn.lookup` calls.
+To access nested properties from untyped objects or other data sources that return a dynamic datatype, use the Terraform function `lookup` or, for nested access, the function "Fn.lookupNested()" which is a function offered by CDKTN that allows to avoid nesting `Fn.lookup` calls.
 
 ```ts
 const v = new TerraformVariable(this, "complex_object", {
@@ -325,7 +325,7 @@ import (
 
 # Using Terraform built-in functions directly within strings
 
-It is also possible to use all built-in Terraform functions without using CDKTN's `Fn.*` functions described above. To write Terraform built-in functions the same as you would in HCL, simply wrap the desired string within the HCL `${` and `}` syntax. **Note:** CDKTN doesn't do any further processing within the escaped syntax (`${` and `}`), and thus is unable to handle nested escape syntaxes yet.
+It is also possible to use all built-in Terraform functions without using the CDKTN `Fn.*` functions described above. To write Terraform built-in functions the same as you would in HCL, simply wrap the desired string within the HCL `${` and `}` syntax. **Note:** CDKTN doesn't do any further processing within the escaped syntax (`${` and `}`), and thus is unable to handle nested escape syntaxes yet.
 
 <CodeGroup>
 
