@@ -8,7 +8,9 @@ description: >-
 
 The CDK Terrain CLI has the following commands:
 
-<Tip>CDKTN works with both Terraform and OpenTofu. To use OpenTofu, set the `TERRAFORM_BINARY_NAME=tofu` environment variable. Refer to [Environment Variables](/create-and-deploy/environment-variables) for details.</Tip>
+<Tip>CDKTN works with both Terraform and OpenTofu. Refer to [Choose Terraform or OpenTofu](/cli-reference/cli-configuration#choose-terraform-or-opentofu) for how the CLI picks the binary it runs.</Tip>
+
+The CLI rejects options it doesn't know. For example, `cdktn deploy --skip-synt` fails with `Unknown argument: skip-synt` before it runs your app. It doesn't forward flags to Terraform or OpenTofu. To pass one, set the [`TF_CLI_ARGS_<command>`](https://developer.hashicorp.com/terraform/cli/config/environment-variables#tf_cli_args-and-tf_cli_args_name) environment variable, such as `TF_CLI_ARGS_plan`.
 
 - [completion](/cli-reference/commands#completion)
 - [convert](/cli-reference/commands#convert)
@@ -97,6 +99,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -159,6 +163,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                         [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                                       [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                                     [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                                   [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard out at
                                                  the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -179,7 +185,8 @@ Options:
                                                                                                                                                                             [array] [default: []]
       --var-file                                 Load variable values from the given file, in addition to the default files terraform.tfvars and *.auto.tfvars. Use this option more than once to
                                                  include more than one variables file.                                                                                      [array] [default: []]
-      --skip-synth                               Skip synthesis of the application, assume the synthesized Terraform code is already present and up to date            [boolean] [default: false]
+      --skip-synth                               Skip synthesis of the application, assume the synthesized Terraform code is already present and up to date. If the prior synth targeted a
+                                                 different, narrower set of stacks, an untargeted stack's assets may not be staged; re-run without this flag first.                 [boolean] [default: false]
       --skip-provider-lock                       Block `terraform provider lock` from being run for any reason. Warning: This may cause issues when used with HCP Terraform
                                                                                                                                                                        [boolean] [default: false]
   -h, --help                                     Show help
@@ -225,6 +232,8 @@ If the stacks have dependencies (through cross stack references or by calling `m
 
 For more info on the `--outputs-file` option, refer to the [`output` command](/cli-reference/commands#output).
 
+When you name stacks, `deploy`, `destroy`, `diff`, and `output` still synthesize the configuration of every stack, but only build and stage the [assets](/concepts/assets#assets-and-stack-selection) of the stacks you named.
+
 ## destroy
 
 This command destroys a given application.
@@ -249,6 +258,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                         [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                                       [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                                     [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                                   [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard out at
                                                  the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -265,7 +276,8 @@ Options:
                                                  include more than one variables file.                                                                                      [array] [default: []]
       --no-color                                 Disables terminal formatting sequences in the output.                                                                 [boolean] [default: false]
       --migrate-state                            Pass this flag after switching state backends to approve a state migration for all targeted stacks                    [boolean] [default: false]
-      --skip-synth                               Skip synthesis of the application, assume the synthesized Terraform code is already present and up to date            [boolean] [default: false]
+      --skip-synth                               Skip synthesis of the application, assume the synthesized Terraform code is already present and up to date. If the prior synth targeted a
+                                                 different, narrower set of stacks, an untargeted stack's assets may not be staged; re-run without this flag first.                 [boolean] [default: false]
       --skip-provider-lock                       Block `terraform provider lock` from being run for any reason. Warning: This may cause issues when used with HCP Terraform
                                                                                                                                                                        [boolean] [default: false]
   -h, --help                                     Show help
@@ -333,6 +345,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                         [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                                       [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                                     [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                                   [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard out at
                                                  the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -347,7 +361,8 @@ Options:
                                                  include more than one variables file.                                                                                      [array] [default: []]
       --no-color                                 Disables terminal formatting sequences in the output.                                                                 [boolean] [default: false]
       --migrate-state                            Pass this flag after switching state backends to approve a state migration for the targeted stack                     [boolean] [default: false]
-      --skip-synth                               Skip synthesis of the application, assume the synthesized Terraform code is already present and up to date            [boolean] [default: false]
+      --skip-synth                               Skip synthesis of the application, assume the synthesized Terraform code is already present and up to date. If the prior synth targeted a
+                                                 different, narrower set of stacks, an untargeted stack's assets may not be staged; re-run without this flag first.                 [boolean] [default: false]
       --skip-provider-lock                       Block `terraform provider lock` from being run for any reason. Warning: This may cause issues when used with HCP Terraform
                                                                                                                                                                        [boolean] [default: false]
   -h, --help                                     Show help
@@ -391,6 +406,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -445,14 +462,16 @@ Options:
       --version                                  Show version number  [boolean]
       --experimental-provider-schema-cache-path  An experimental schema cache that can be used to improve the speed of cdktn get and convert. Supported using the env CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.  [string] [default: false]
       --disable-plugin-cache-env                 Dont set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env CDKTF_DISABLE_PLUGIN_CACHE_ENV.  [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to tofu when targetVersions declares only opentofu, then to terraform.  [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL  [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTF writes logs to standard out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
       --template                                 The template to be used to create a new project. Either URL to zip file or one of the built-in templates.  [string]
       --project-name                             The name of the project.  [string]
       --project-description                      The description of the project.  [string]
       --dist                                     Install dependencies from a "dist" directory (for development)  [string]
+      --target                                   The CLI that will run the project, written to targetVersions in cdktf.json. Asked for when run interactively; otherwise the template's targetVersions are kept.  [string] [choices: "terraform", "opentofu", "both"]
       --local                                    Use local state storage for generated Terraform.  [boolean] [default: false]
-      --cdktn-version                            The cdktn version to use while creating a new project.  [string] [default: 0.25.0]
+      --cdktn-version                            The cdktn version to use while creating a new project.  [string] [default: 0.25.3]
       --cdktf-version                            Deprecated alias of --cdktn-version.  [deprecated: Use --cdktn-version instead; --cdktf-version will be removed in a future release.] [string]
       --from-terraform-project                   Use a terraform project as the basis, CDK constructs will be generated based on the .tf files in the path  [string]
       --enable-crash-reporting                   Enable crash reporting for the CLI, refer to https://cdktn.io/docs/telemetry#crash-reporting for more details  [boolean]
@@ -477,10 +496,16 @@ Create a new TypeScript project managed by pnpm instead of npm.
 $ cdktn init --template="typescript-pnpm"
 ```
 
+Create a new project that runs OpenTofu. `--target` writes the default version range of `terraform`, `opentofu`, or `both` to [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes) in `cdktf.json`. Without the flag, an interactive `init` asks which CLI will run the project, and a non-interactive one keeps the template's `targetVersions`.
+
+```bash
+$ cdktn init --template="typescript" --target="opentofu"
+```
+
 Create a new Python project and use a specific version of the `cdktn` package.
 
 ```bash
-$ cdktn init --template="python" --cdktn-version="0.25.0"
+$ cdktn init --template="python" --cdktn-version="0.25.3"
 ```
 
 <Note>
@@ -514,6 +539,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -558,6 +585,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -623,6 +652,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -679,6 +710,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                         [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                                       [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                                     [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                                   [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard out at
                                                  the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -695,7 +728,7 @@ Options:
 ### `--outputs-file`
 
 The `--outputs-file` option allows you to specify a file where the stack outputs will be written as JSON.
-The JSONs structure is matching your construct structure, the name of each construct is used as a key.
+The JSON structure matches your construct structure, and the name of each construct is used as a key.
 
 ```jsonc
 {
@@ -729,6 +762,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -786,6 +821,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -842,6 +879,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -866,6 +905,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY
@@ -891,6 +932,8 @@ Options:
                                                  CDKTF_EXPERIMENTAL_PROVIDER_SCHEMA_CACHE_PATH.                                                                [string] [default: false]
       --disable-plugin-cache-env                 Don't set TF_PLUGIN_CACHE_DIR automatically. This is useful when the plugin cache is configured differently. Supported using the env
                                                  CDKTF_DISABLE_PLUGIN_CACHE_ENV.                                                                              [boolean] [default: false]
+      --binary                                   The Terraform-compatible CLI to run, e.g. tofu. Supported using the env CDKTF_BINARY. Defaults to the TERRAFORM_BINARY_NAME env, then to
+                                                 tofu when targetVersions declares only opentofu, then to terraform.                                                            [string]
       --log-level                                Which log level should be written. Only supported via setting the env CDKTF_LOG_LEVEL                                          [string]
       --log-file-directory                       The directory path where CDKTN should create `cdktf.log` and print logs at the `debug` level. If not set, CDKTN writes logs to standard
                                                  out at the level specified in `CDKTF_LOG_LEVEL`. Only supported via setting the env CDKTF_LOG_FILE_DIRECTORY

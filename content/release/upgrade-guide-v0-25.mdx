@@ -2,16 +2,23 @@
 title: Upgrading to CDKTN Version 0.25
 sidebarTitle: Upgrading to Version 0.25
 description: >-
-  Upgrade your CDK Terrain (cdktn) project from v0.24 to v0.25. This release
-  requires Node.js 22.23.4, validates moved, import, terraform_data, and cloud
-  against targetVersions at synth time, changes the asset packaging interface,
-  and replaces HashiCorp Checkpoint telemetry.
+  Upgrade your CDK Terrain project from v0.24 to v0.25. This release requires
+  Node.js 22.23.4, validates moved blocks, import blocks, the built-in data
+  resource, and the cloud backend against your target versions at synth time,
+  changes the asset packaging interface, and replaces HashiCorp Checkpoint
+  telemetry.
 ---
 
 0.25 contains **breaking changes**. Most projects only need a newer Node.js
 and the package bumps below. Read the breaking changes to check whether your
 project is affected. For everything v0.25 introduced, see
 [What's New in v0.25](/release/whats-new/v0-25).
+
+<Note>
+  Install the latest patch release, v0.25.3. The patch releases change some
+  behavior too, for example how the CLI treats unknown options. See
+  [v0.25.1 to v0.25.3](/release/whats-new/v0-25/patch-releases).
+</Note>
 
 ## Prerequisites
 
@@ -211,7 +218,7 @@ what the CLI reports.
   npm view @cdktn/provider-random peerDependencies
   ```
 
-  **3. Bump the cdktn packages in package.json:**
+  **3. Bump the CDK Terrain packages in package.json:**
 
   CDKTN 0.25 supports `constructs` `^10.6.0` again, so you can lift a
   `<10.8.0` cap you added for 0.24.
@@ -276,7 +283,7 @@ what the CLI reports.
 
   **1. Ensure Node.js 22.23.4+** for the CLI and **Python 3.10+** for your project.
 
-  **2. Bump cdktn in requirements.txt or Pipfile:**
+  **2. Bump `cdktn` in requirements.txt or `Pipfile`:**
 
   ```diff
   - cdktn>=0.24.0
@@ -297,7 +304,7 @@ what the CLI reports.
 
   **1. Ensure Node.js 22.23.4+** for the CLI.
 
-  **2. Bump the cdktn module:**
+  **2. Bump the `cdktn` module:**
 
   ```diff
   require (

@@ -1,0 +1,233 @@
+---
+title: "What's New in CDK Terrain v0.25.1 to v0.25.3"
+sidebarTitle: "v0.25.1 to v0.25.3"
+description: >-
+  What the v0.25 patch releases added: OpenTofu state encryption, OpenTofu
+  binary selection, ephemeral input variables, keeping real objects on
+  destroy, smaller provider bindings, and stricter CLI and synthesis checks.
+---
+
+Three patch releases followed [v0.25.0](/release/whats-new/v0-25). None of
+them is marked as a breaking release, but some fixes change behavior you may
+rely on. Those are listed under "Behavior changes" for each version. To
+upgrade from v0.25.0, bump the `cdktn` and `cdktn-cli` packages to 0.25.3. To
+upgrade from v0.24, follow the
+[v0.25 upgrade guide](/release/upgrade-guide-v0-25).
+
+## v0.25.3 (2026-12-19)
+
+[Release notes on GitHub](https://github.com/open-constructs/cdk-terrain/releases/tag/v0.25.3)
+
+### Features
+
+- **OpenTofu state and plan encryption:** the `OpenTofuEncryption` construct
+  configures OpenTofu's encryption for a stack, with typed classes for the
+  key providers and methods OpenTofu ships
+  ([#611](https://github.com/open-constructs/cdk-terrain/pull/611),
+  [#623](https://github.com/open-constructs/cdk-terrain/pull/623)). It needs
+  OpenTofu 1.8 or later. See
+  [State Encryption](/concepts/state-encryption).
+- **`destroy` in the `lifecycle` block:** with `destroy: false`, destroying or
+  replacing a resource removes it from state and keeps the real object
+  ([#673](https://github.com/open-constructs/cdk-terrain/pull/673)). It needs
+  Terraform 1.16.3 or OpenTofu 1.12.4. See
+  [Keep the Real Object on Destroy](/concepts/resources#keep-the-real-object-on-destroy).
+- **`addDependsOn`:** this experimental method adds a dependency to a
+  resource, data source, ephemeral resource, or module after you create it
+  ([#651](https://github.com/open-constructs/cdk-terrain/pull/651)). See
+  [Explicit Dependencies](/concepts/resources#explicit-dependencies).
+- **`instanceFqn`:** this experimental method returns the address of one
+  instance of a resource or data source that uses `forEach` or `count`
+  ([#652](https://github.com/open-constructs/cdk-terrain/pull/652)). See
+  [Reference a Single Instance](/concepts/iterators#reference-a-single-instance).
+- **Smaller provider bindings:** `CDKTN_STRUCT_DEDUP_MODE=compat` makes
+  `cdktn get` share classes between identical nested blocks
+  ([#622](https://github.com/open-constructs/cdk-terrain/pull/622),
+  [#661](https://github.com/open-constructs/cdk-terrain/pull/661)). It's off
+  by default. See
+  [Reduce the Size of Generated Bindings](/concepts/providers#reduce-the-size-of-generated-bindings).
+- **Literal templates in map keys:** the new `escapeLiteralTemplateKeys`
+  feature flag keeps `${...}` and `%{...}` in map keys as literal text
+  ([#654](https://github.com/open-constructs/cdk-terrain/pull/654)). See
+  [Literal Template Sequences in Map Keys](/concepts/tokens#literal-template-sequences-in-map-keys).
+- **Tokens from other CDK libraries:** the experimental
+  `Tokenization.registerForeignTokenResolver` lets CDKTN resolve tokens of
+  another library in the same construct tree
+  ([#648](https://github.com/open-constructs/cdk-terrain/pull/648)). See
+  [Resolve Tokens from Other CDK Libraries](/concepts/tokens#resolve-tokens-from-other-cdk-libraries).
+
+### Behavior changes
+
+- **`dependsOn` entries must be strings:** synthesis names the element and the
+  invalid entry when the `dependsOn` property holds anything else, such as a
+  construct. Before, it crashed with a stack overflow or a circular reference
+  error ([#651](https://github.com/open-constructs/cdk-terrain/pull/651)).
+- **`Fn.rawString` reads back exactly:** it no longer adds backslashes to
+  quotes and newlines outside an expression, and it escapes backslashes and
+  control characters inside one. Text such as `%{ if true }` in a function
+  argument is no longer run as a template directive
+  ([#649](https://github.com/open-constructs/cdk-terrain/pull/649)). If you
+  worked around the old output, expect a plan diff.
+- **`CDKTF_LOG_LEVEL` applies to terminal output:** the CLI always logged at
+  `info` in the terminal before
+  ([#667](https://github.com/open-constructs/cdk-terrain/pull/667)).
+- **Long type names:** the names of generated types that would exceed the
+  255-byte file name limit are shortened
+  ([#655](https://github.com/open-constructs/cdk-terrain/pull/655)).
+
+### Notable fixes
+
+- **Missing binary:** when Terraform isn't on your `PATH`, the CLI prints one
+  error that names the options for choosing another binary, instead of
+  crashing ([#638](https://github.com/open-constructs/cdk-terrain/pull/638),
+  [#671](https://github.com/open-constructs/cdk-terrain/pull/671)).
+- **Closed output pipe:** `cdktn deploy | head -1` no longer stops a running
+  apply when the reader closes
+  ([#645](https://github.com/open-constructs/cdk-terrain/pull/645)).
+- **Synthesis errors:** the CLI prints your app's error output once instead of
+  twice ([#665](https://github.com/open-constructs/cdk-terrain/pull/665)).
+- **`moveTo` with index `0`:** the target now includes `[0]`
+  ([#652](https://github.com/open-constructs/cdk-terrain/pull/652)).
+- **HCL output:** the `required_version` files are written as `settings.tf`
+  and `settings.tofu`, next to `cdk.tf`
+  ([#610](https://github.com/open-constructs/cdk-terrain/pull/610)).
+- **`cdktn convert`:** tuple variable types and nested object types keep their
+  element types instead of becoming `any`
+  ([#643](https://github.com/open-constructs/cdk-terrain/pull/643)).
+- **Generated bindings:** attributes that nest collections of objects, such as
+  a list of lists of objects, now type-check
+  ([#636](https://github.com/open-constructs/cdk-terrain/pull/636)).
+- **`init --providers-force-local`:** the provider is written to the
+  `cdktf.json` of the new project, not one in the working directory or above
+  ([#644](https://github.com/open-constructs/cdk-terrain/pull/644)).
+
+### Pre-built providers
+
+The AWS 27, Google 23, and Datadog 18 majors, published on 2026-12-21, require
+`cdktn` 0.25.3 and are generated with the `compat` mode described above. Code
+that names a removed `List` or `OutputReference` class needs a change. The AWS
+and Google majors also split their Go bindings into several modules. Read the
+release notes of
+[AWS](https://github.com/cdktn-io/cdktn-provider-aws/releases/tag/v27.0.0),
+[Google](https://github.com/cdktn-io/cdktn-provider-google/releases/tag/v23.0.0),
+or
+[Datadog](https://github.com/cdktn-io/cdktn-provider-datadog/releases/tag/v18.0.0)
+before you upgrade.
+
+## v0.25.2 (2026-11-30)
+
+[Release notes on GitHub](https://github.com/open-constructs/cdk-terrain/releases/tag/v0.25.2)
+
+- **Ephemeral input variables:** `TerraformVariable` accepts `ephemeral`,
+  which keeps the variable's value out of the plan and state files
+  ([#631](https://github.com/open-constructs/cdk-terrain/pull/631)). It needs
+  Terraform 1.10 or OpenTofu 1.11. See
+  [Define Ephemeral Input Variables](/concepts/variables-and-outputs#define-ephemeral-input-variables).
+- **`cdktn init --from-terraform-project`:** the generated `main.ts` no longer
+  imports the same names twice, which failed to compile
+  ([#607](https://github.com/open-constructs/cdk-terrain/pull/607)).
+
+## v0.25.1 (2026-11-19)
+
+[Release notes on GitHub](https://github.com/open-constructs/cdk-terrain/releases/tag/v0.25.1)
+
+### Features
+
+- **OpenTofu without an environment variable:** a project whose
+  `targetVersions` declare only `opentofu` runs `tofu`. The new `--binary`
+  option picks a binary for one command, and `cdktn init --target` sets the
+  target of a new project
+  ([#564](https://github.com/open-constructs/cdk-terrain/pull/564)). See
+  [Choose Terraform or OpenTofu](/cli-reference/cli-configuration#choose-terraform-or-opentofu).
+- **`required_version` from `targetVersions`:** each stack gets a
+  `settings.tf.json` and a `settings.tofu.json` file that make Terraform and
+  OpenTofu enforce your declared ranges
+  ([#555](https://github.com/open-constructs/cdk-terrain/pull/555)). See
+  [Write `required_version` from `targetVersions`](/create-and-deploy/configuration-file#write-required_version-from-targetversions).
+- **JSON schema for `cdktf.json`:** editors can suggest keys and flag invalid
+  values. New projects reference it
+  ([#571](https://github.com/open-constructs/cdk-terrain/pull/571)). See
+  [Editor Validation](/create-and-deploy/configuration-file#editor-validation).
+- **Only the assets you need:** `diff`, `deploy`, `destroy`, and `output`
+  bundle and stage only the assets of the stacks you name
+  ([#617](https://github.com/open-constructs/cdk-terrain/pull/617)). See
+  [Assets and Stack Selection](/concepts/assets#assets-and-stack-selection).
+- **Portable symlinks in assets:** links inside an asset are written relative
+  to the link, so they work wherever you extract the asset
+  ([#620](https://github.com/open-constructs/cdk-terrain/pull/620)). See
+  [Symlinks](/concepts/assets#symlinks).
+- **`originalSource` for bundlers:** a bundler can find files around the
+  asset's source, such as `node_modules`, even when the asset uses `exclude`
+  ([#619](https://github.com/open-constructs/cdk-terrain/pull/619)). See
+  [Bundlers](/release/whats-new/v0-25/asset-pipeline#bundlers).
+
+### Behavior changes
+
+- **Unknown CLI options fail:** a mistyped option used to be ignored
+  ([#513](https://github.com/open-constructs/cdk-terrain/pull/513)). Check
+  your scripts for options that never had an effect.
+- **Declared ranges are enforced:** if the installed binary is outside your
+  `targetVersions`, Terraform or OpenTofu now refuses to run
+  ([#555](https://github.com/open-constructs/cdk-terrain/pull/555)).
+- **Blank ranges are rejected:** an empty or whitespace-only range in
+  `targetVersions` is an error
+  ([#508](https://github.com/open-constructs/cdk-terrain/pull/508)).
+- **No color without a terminal:** Terraform's output is plain when you pipe
+  `diff`, `deploy`, or `destroy`
+  ([#511](https://github.com/open-constructs/cdk-terrain/pull/511)). Pass
+  `--no-color=false` to keep the color.
+- **Bundled assets aren't rebuilt when their hash is unchanged:** the bundler
+  used to run on every synthesis
+  ([#609](https://github.com/open-constructs/cdk-terrain/pull/609)). See
+  [Rebuilding Bundled Assets](/concepts/assets#rebuilding-bundled-assets) for
+  inputs the hash doesn't cover.
+- **Symlinks that leave the asset fail:** with the `canonicalAssetHashes`
+  flag, an `ARCHIVE` asset can't contain a link to a target outside its
+  `path`. The hash of an asset with symlinks can also change once
+  ([#620](https://github.com/open-constructs/cdk-terrain/pull/620)).
+- **`BundlerKey.withEnv` keys change once:** entries now have an `env=`
+  prefix, so assets that use it get a new hash
+  ([#618](https://github.com/open-constructs/cdk-terrain/pull/618)).
+- **Object keys in `Fn.*` arguments are literal:** `${...}` in such a key is
+  no longer evaluated. Pass the token itself as the key instead
+  ([#569](https://github.com/open-constructs/cdk-terrain/pull/569)).
+- **Backslashes in HCL output are escaped:** a string such as `C:\Users` now
+  reads back as written. A handwritten HCL escape such as `\n` is now
+  literal text
+  ([#593](https://github.com/open-constructs/cdk-terrain/pull/593)).
+
+### Notable fixes
+
+- **Synthesis:** the `precondition` of a `TerraformOutput` is synthesized
+  ([#586](https://github.com/open-constructs/cdk-terrain/pull/586)),
+  `replaceTriggeredBy` renders references that Terraform accepts
+  ([#592](https://github.com/open-constructs/cdk-terrain/pull/592)),
+  `VariableType.tuple` renders a valid type
+  ([#559](https://github.com/open-constructs/cdk-terrain/pull/559)), a
+  variable can have a `null` default
+  ([#541](https://github.com/open-constructs/cdk-terrain/pull/541)), and
+  `Fn.lookup` keeps the defaults `false`, `0`, and `""`
+  ([#584](https://github.com/open-constructs/cdk-terrain/pull/584)).
+- **HCL output:** `App` writes HCL when you set `hclOutput`
+  ([#603](https://github.com/open-constructs/cdk-terrain/pull/603)), and
+  locals set to `false`, `0`, or `""` are no longer dropped
+  ([#602](https://github.com/open-constructs/cdk-terrain/pull/602)).
+- **Pre-built providers:** `provider add` and `provider upgrade` find
+  providers published only under `@cdktn`, such as `awscc` and `azapi`, and
+  providers with a dash in their name, such as `google-beta`
+  ([#540](https://github.com/open-constructs/cdk-terrain/pull/540)).
+- **`provider upgrade`:** it keeps an explicit registry host when it
+  regenerates bindings
+  ([#534](https://github.com/open-constructs/cdk-terrain/pull/534)).
+- **`validateInstalledBinary`:** the check runs once per command, before any
+  stack, instead of once per stack
+  ([#534](https://github.com/open-constructs/cdk-terrain/pull/534)).
+- **Workspaces:** the CLI detects the package manager of a workspace member
+  from its parent directories
+  ([#599](https://github.com/open-constructs/cdk-terrain/pull/599)).
+- **Remote templates:** `cdktn init` searches every subdirectory of the
+  archive for `cdktf.json`
+  ([#597](https://github.com/open-constructs/cdk-terrain/pull/597)).
+
+See the [CHANGELOG](https://github.com/open-constructs/cdk-terrain/blob/main/CHANGELOG.md)
+for the complete list.

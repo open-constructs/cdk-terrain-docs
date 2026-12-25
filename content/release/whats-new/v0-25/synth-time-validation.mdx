@@ -2,8 +2,8 @@
 title: "What's New: Synth-Time Validation Against Target Versions"
 sidebarTitle: "Synth-Time Validation"
 description: >-
-  CDK Terrain v0.25 validates moved blocks, import blocks, terraform_data, and
-  the cloud backend against the targetVersions your project declares, and
+  CDK Terrain v0.25 validates moved blocks, import blocks, the built-in data
+  resource, and the cloud backend against your declared target versions, and
   synthesis no longer runs the Terraform or OpenTofu binary.
 ---
 
@@ -73,6 +73,10 @@ declared `targetVersions`. See
   "validateInstalledBinary": true
 }
 ```
+
+Since v0.25.1, CDKTN also writes your declared ranges as `required_version`, so
+Terraform and OpenTofu enforce them. See
+[Write `required_version` from `targetVersions`](/create-and-deploy/configuration-file#write-required_version-from-targetversions).
 
 ### `ValidateBinaryVersion` and `ValidateTerraformVersion` are removed
 

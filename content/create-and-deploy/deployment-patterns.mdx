@@ -83,7 +83,7 @@ jobs:
         with:
           mode: plan-only
           stackName: my-stack
-          cdktnVersion: 0.25.0
+          cdktnVersion: 0.25.3
           engine: tofu # omit to auto-detect (prefers OpenTofu)
           cloudToken: ${{ secrets.TF_API_TOKEN }} # for HCP Terraform
           githubToken: ${{ github.token }}
@@ -105,7 +105,7 @@ jobs:
         with:
           mode: auto-approve-apply
           stackName: my-stack
-          cdktnVersion: 0.25.0
+          cdktnVersion: 0.25.3
 ```
 
 The [action README](https://github.com/cdktn-io/action#usage) has OpenTofu and Terraform usage examples, and its [inputs](https://github.com/cdktn-io/action#inputs) document all options, including the `auto-approve-apply` / `auto-approve-destroy` deployment modes and HCP Terraform configuration.
@@ -221,7 +221,7 @@ If you have a general purpose CI like GitHub Actions or CircleCI configured, use
 
 <Warning>Auto-approved deployments skip the option to review planned changes to your infrastructure before Terraform applies them. Minimize risk of unpredictable infrastructure changes and configuration drift by making sure that no one can change your infrastructure outside of your automated build pipeline. Refer to [Non-Interactive Workflows](https://developer.hashicorp.com/terraform/cloud-docs/run/cli#non-interactive-workflows) for details.</Warning>
 
-<Note>To ensure your CI runner's Terraform or OpenTofu binary matches the versions your project supports, set [`validateInstalledBinary`](/create-and-deploy/configuration-file#validate-the-installed-binary) to `true` in `cdktf.json`. `cdktn diff`, `deploy`, and `destroy` then fail fast if the installed binary falls outside your declared [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes).</Note>
+<Note>To ensure your CI runner's Terraform or OpenTofu binary matches the versions your project supports, set [`validateInstalledBinary`](/create-and-deploy/configuration-file#validate-the-installed-binary) to `true` in `cdktf.json`. `cdktn diff`, `deploy`, `destroy`, and `output` then fail fast if the installed binary falls outside your declared [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes).</Note>
 
 ### Contribute Additional Examples
 

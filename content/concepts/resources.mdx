@@ -418,6 +418,60 @@ If you need to use the special [`self` object](https://developer.hashicorp.com/t
 If you need to ensure a condition is met either before or after a resource was created you can specify [conditions](https://developer.hashicorp.com/terraform/language/expressions/custom-conditions#preconditions-and-postconditions).
 To add one configure the `lifecycle` key on your resource with an object containing a `precondition` and / or a `postcondition`. These keys take a list of conditions with a `condition` key containing a Terraform Expression to be evaluated and an `errorMessage` key containing a string to be displayed if the condition is not met.
 
+## Keep the Real Object on Destroy
+
+Set `destroy` to `false` in the `lifecycle` of a resource to remove it from state, but leave the real object in place, when the resource is destroyed or replaced. `preventDestroy` is different: it refuses to plan the destroy at all.
+
+<CodeGroup>
+
+```ts TypeScript
+new S3Bucket(this, "logs", {
+  bucket: "my-logs",
+  lifecycle: { destroy: false },
+});
+```
+
+```java Java
+new S3Bucket(this, "logs", S3BucketConfig.builder()
+        .bucket("my-logs")
+        .lifecycle(TerraformResourceLifecycle.builder().destroy(false).build())
+        .build());
+```
+
+```python Python
+S3Bucket(self, "logs",
+    bucket = "my-logs",
+    lifecycle = TerraformResourceLifecycle(destroy = False)
+)
+```
+
+```csharp C#
+new S3Bucket(this, "logs", new S3BucketConfig
+{
+    Bucket = "my-logs",
+    Lifecycle = new TerraformResourceLifecycle { Destroy = false }
+});
+```
+
+```go Go
+s3bucket.NewS3Bucket(stack, jsii.String("logs"), &s3bucket.S3BucketConfig{
+	Bucket: jsii.String("my-logs"),
+	Lifecycle: &cdktn.TerraformResourceLifecycle{
+		Destroy: jsii.Bool(false),
+	},
+})
+```
+
+</CodeGroup>
+
+`destroy: false` needs Terraform 1.16.3 or OpenTofu 1.12.4. Synthesis fails if your [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes) include earlier versions, and the defaults do, so raise them first. It also fails if you set `destroy` on a data source.
+
+<Warning>
+  If you delete the resource from your code, Terraform destroys the real object, because the setting is gone as well. OpenTofu keeps it.
+</Warning>
+
+On OpenTofu, `cdktn destroy` removes the stack but reports a failure for a stack with such a resource, because `tofu destroy` exits with code 1 when it leaves objects behind.
+
 ## Importing Resources
 
 If you have existing resources that you want to manage with CDKTN, you can import them into your CDKTN application. The best way to do this is using the [`import` block feature](https://developer.hashicorp.com/terraform/language/import) of Terraform >= 1.5. You can do this in CDKTN either with a specified configuration or without.

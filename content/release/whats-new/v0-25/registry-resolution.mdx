@@ -31,7 +31,8 @@ declared `targetVersions` instead
 
 The registry depends only on `cdktf.json`, not on whether `terraform` or
 `tofu` runs the command. The same project generates the same bindings with
-either binary. To target the OpenTofu Registry, declare only `opentofu`:
+either binary. Since v0.25.1, a project that declares only `opentofu` also
+[runs `tofu` by default](/cli-reference/cli-configuration#choose-terraform-or-opentofu). To target the OpenTofu Registry, declare only `opentofu`:
 
 ```json
 {

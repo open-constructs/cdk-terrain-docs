@@ -9,7 +9,7 @@ To debug your CDKTN application, we recommend first turning on logging. Then, de
 
 ## Logging
 
-Set the `CDKTF_LOG_LEVEL` environment variable to `debug`. This produces more detailed information about each execution step. If you want to create a bug report or share the result, set `CDKTF_LOG_FILE_DIRECTORY` to the file path where you want CDKTN to write the `cdktf.log` file.
+Set the `CDKTF_LOG_LEVEL` environment variable to `debug`. The default is `info`. This produces more detailed information about each execution step. If you want to create a bug report or share the result, set `CDKTF_LOG_FILE_DIRECTORY` to the file path where you want CDKTN to write the `cdktf.log` file.
 
 ## Synth-Time Issues
 
@@ -23,7 +23,7 @@ Once you find the problem, you must isolate it. If you use variables in your con
 
 ## Execution-Time Issues
 
-Execution-time issues happen when Terraform cannot successfully provision infrastructure with the synthesized configuration file. They can occur when you misconfigure Terraform resources in your CDKTN application, resulting in a misconfigured or incomplete Terraform configuration. They can also occur because of issues with the infrastructure provider itself.
+Execution-time issues happen when Terraform cannot successfully provision infrastructure with the synthesized configuration file. They can occur when you configure Terraform resources incorrectly in your CDKTN application, resulting in a misconfigured or incomplete Terraform configuration. They can also occur because of issues with the infrastructure provider itself.
 
 When you encounter an execution-time issue, we recommend first examining the synthesized code. Review the Terraform documentation for the resource to see if there are misconfigured values. Remember that CDKTN renames resources and fields in most languages must be camel case, whereas Terraform uses snake case. You can also search for the resource name, Terraform, and the error to find similar issues in user forums and search the provider's Github repository for related issues.
 

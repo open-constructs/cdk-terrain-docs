@@ -30,7 +30,7 @@ If you would like to add testing to an existing project, refer the following res
 
 ### Write Assertions
 
-The following Typescript example uses `Testing.synth` to test a part of the application. Given the desired scope to test, a JSON string representing the synthesized HCL-JSON is returned. Then the custom assertions under `Testing` in the cdktn package can be used to verify the code acts as intended. `Testing.synth` can test the `Stack` that extends the `TerraformStack`.
+The following Typescript example uses `Testing.synth` to test a part of the application. Given the desired scope to test, a JSON string representing the synthesized HCL-JSON is returned. Then the custom assertions under `Testing` in the `cdktn` package can be used to verify the code acts as intended. `Testing.synth` can test the `Stack` that extends the `TerraformStack`.
 
 The other examples use `Testing.synthScope` to test a part of the application. This creates a scope to test a subset of the application and returns a JSON string representing the synthesized HCL-JSON. Then it uses custom matchers to verify the code acts as intended. `Testing.synthScope` can test the `Constructs` that extends the `IConstruct`.
 
@@ -222,6 +222,8 @@ You can produce invalid Terraform configuration if you are using escape hatches 
 To test this, you can assert that [`terraform validate`](https://developer.hashicorp.com/terraform/cli/commands/validate) or [`terraform plan`](https://developer.hashicorp.com/terraform/cli/commands/plan) run successfully on all or part of your application before running `cdktn plan` or `cdktn deploy`.
 
 Currently only Typescript is capable of testing for successful plans, while all languages are capable of testing for validity of the Terraform produced.
+
+The matchers run the binary in the `TERRAFORM_BINARY_NAME` environment variable. If it isn't set, they run `tofu` when the [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes) in your `cdktf.json` declare only `opentofu`, and `terraform` otherwise.
 
 <CodeGroup>
 
