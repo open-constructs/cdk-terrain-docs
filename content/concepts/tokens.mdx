@@ -207,3 +207,55 @@ cdktn.Token_NullValue()
 ```
 
 </CodeGroup>
+
+### Literal Template Sequences in Map Keys
+
+Some map keys contain text that looks like a Terraform template, such as the IAM policy variable `${aws:username}`. By default, CDKTN writes such a key as is, so Terraform tries to evaluate it. With the `escapeLiteralTemplateKeys` feature flag, CDKTN escapes `${` and `%{` in the literal text of map keys. Keys built from tokens are still evaluated:
+
+```ts
+new TerraformLocal(this, "example", {
+  "${aws:username}": "literal", // written as "$${aws:username}"
+  [tag.stringValue]: "token", // written as "${var.tag}"
+});
+```
+
+Projects created with `cdktn init` have the flag enabled. Existing projects can opt in via `cdktf.json`:
+
+```json
+{
+  "context": {
+    "escapeLiteralTemplateKeys": "true"
+  }
+}
+```
+
+Before you enable it, replace handwritten references in map keys, such as `"${var.tag}"`, with the token itself. With the flag, they become literal text.
+
+Object keys in the arguments of `Fn.*` functions are always escaped, whether or not the flag is set.
+
+### Resolve Tokens from Other CDK Libraries
+
+If your constructs share a construct tree with another CDK library, such as `aws-cdk-lib`, a CDKTN construct can receive that library's tokens. CDKTN doesn't recognize them on its own. Register an `IForeignTokenResolver` that translates them into CDKTN tokens:
+
+```ts
+import { IForeignTokenResolver, Tokenization } from "cdktn";
+
+// Maps a marker of the other library to a CDKTN token.
+const translated = new Map<string, string>();
+
+const resolver: IForeignTokenResolver = {
+  claimsString: (value) => value.includes("<<other:"),
+  claimsNumber: () => false,
+  claimsList: () => false,
+  resolve: (value) =>
+    value.replace(/<<other:\w+>>/g, (marker: string) => translated.get(marker) ?? marker),
+};
+
+Tokenization.registerForeignTokenResolver(resolver);
+```
+
+- The `claims*` methods must be cheap and free of side effects.
+- `resolve` must keep literal text, and return the same CDKTN token each time it gets the same foreign token. Otherwise, cross-stack references can render the wrong address.
+- The registration applies to the whole process, so register the resolver once, not once per stack. `Tokenization.unregisterForeignTokenResolver` removes it.
+
+This API is experimental.

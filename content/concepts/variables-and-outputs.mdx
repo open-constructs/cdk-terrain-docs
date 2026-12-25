@@ -155,6 +155,68 @@ eksnodegroup.NewEksNodeGroup(stack, jsii.String("node-group"), &eksnodegroup.Eks
 
 </CodeGroup>
 
+### Define Ephemeral Input Variables
+
+Set `ephemeral` to keep a variable's value out of the plan and state files, for example for a short-lived token. `sensitive` only hides a value in the CLI output.
+
+<CodeGroup>
+
+```ts TypeScript
+const apiToken = new TerraformVariable(this, "api_token", {
+  type: "string",
+  sensitive: true,
+  ephemeral: true,
+});
+```
+
+```java Java
+TerraformVariable apiToken = new TerraformVariable(this, "api_token", TerraformVariableConfig.builder()
+        .type("string")
+        .sensitive(true)
+        .ephemeral(true)
+        .build());
+```
+
+```python Python
+api_token = TerraformVariable(self, "api_token",
+    type = "string",
+    sensitive = True,
+    ephemeral = True
+)
+```
+
+```csharp C#
+TerraformVariable apiToken = new TerraformVariable(this, "api_token", new TerraformVariableConfig
+{
+    Type = "string",
+    Sensitive = true,
+    Ephemeral = true
+});
+```
+
+```go Go
+apiToken := cdktn.NewTerraformVariable(stack, jsii.String("api_token"), &cdktn.TerraformVariableConfig{
+	Type:      jsii.String("string"),
+	Sensitive: jsii.Bool(true),
+	Ephemeral: jsii.Bool(true),
+})
+```
+
+</CodeGroup>
+
+Terraform and OpenTofu only accept an ephemeral value [in certain places](https://developer.hashicorp.com/terraform/language/block/variable#ephemeral), such as provider configuration and [write-only attributes](/release/whats-new/v0-24/plugin-protocol).
+
+Ephemeral variables need Terraform 1.10 or OpenTofu 1.11. Synthesis fails if your [`targetVersions`](/create-and-deploy/configuration-file#declare-target-runtimes) include earlier versions, and the defaults do, so raise them first:
+
+```json
+{
+  "targetVersions": {
+    "terraform": ">=1.10.0",
+    "opentofu": ">=1.11.0"
+  }
+}
+```
+
 ### Passing Input Variables to CDKTN
 
 You can pass input variables to `cdktn diff`, `cdktn deploy`, and `cdktn destroy` in the following ways:

@@ -587,6 +587,18 @@ cdktn synth --json
 
 ```
 
+## Reduce the Size of Generated Bindings
+
+Large providers repeat the same nested block many times, and by default CDKTN generates a full set of classes for each copy. Set `CDKTN_STRUCT_DEDUP_MODE=compat` to share those classes between identical blocks:
+
+```bash
+$ CDKTN_STRUCT_DEDUP_MODE=compat cdktn get --force
+```
+
+For version 4.27.0 of the `datadog` provider, this reduces the generated TypeScript from 131 MB to 46 MB. The names of all configuration interfaces stay the same. However, some generated `List` and `OutputReference` classes are gone, so code breaks if it names one of those explicitly. In Python, Java, C#, and Go, some calls to `put*` methods on nested blocks also need the type name of the shared block.
+
+A new provider version can change which of the identical blocks the shared classes are named after. To keep the names stable, set `CDKTN_STRUCT_DEDUP_REGISTRY` to the path of a file and commit it. CDKTN creates the file on the first run and adds new names to it later. A registry file works for one provider only, so `cdktn get` fails if the project generates bindings for more than one.
+
 ## Provider Caching
 
 Caching prevents CDK Terrain from re-downloading providers between each CLI command. It is also useful when you need to remove the `cdktf.out` folder and re-synthesize your configuration. Finally, caching is necessary when you use multiple [stacks](/concepts/stacks) within one application.

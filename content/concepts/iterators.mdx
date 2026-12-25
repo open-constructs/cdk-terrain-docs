@@ -1060,3 +1060,44 @@ instance.NewInstance(stack, jsii.String("server"), &instance.InstanceConfig{
 ```
 
 </CodeGroup>
+
+## Reference a Single Instance
+
+To refer to one instance of a resource or data source that uses `forEach` or `count`, call the experimental `instanceFqn` method with the `for_each` key or the `count` index. Combine it with `Fn.lookupNested` to read an attribute of that instance. In the following example, `regional` is a resource created with `forEach` over the list `["eu", "us"]`:
+
+<CodeGroup>
+
+```ts TypeScript
+new TerraformOutput(this, "eu_output", {
+  value: Fn.lookupNested(regional.instanceFqn("eu"), ["output"]),
+});
+```
+
+```python Python
+TerraformOutput(self, "eu_output",
+    value = Fn.lookup_nested(regional.instance_fqn("eu"), ["output"])
+)
+```
+
+```java Java
+new TerraformOutput(this, "eu_output", TerraformOutputConfig.builder()
+        .value(Fn.lookupNested(regional.instanceFqn("eu"), List.of("output")))
+        .build());
+```
+
+```csharp C#
+new TerraformOutput(this, "eu_output", new TerraformOutputConfig
+{
+    Value = Fn.LookupNested(regional.InstanceFqn("eu"), new object[] { "output" })
+});
+```
+
+```go Go
+cdktn.NewTerraformOutput(stack, jsii.String("eu_output"), &cdktn.TerraformOutputConfig{
+	Value: cdktn.Fn_LookupNested(regional.InstanceFqn(jsii.String("eu")), &[]interface{}{jsii.String("output")}),
+})
+```
+
+</CodeGroup>
+
+If `regional` is a `terraform_data` resource, this renders `${terraform_data.regional["eu"].output}`. For a resource with `count`, pass a number: `instanceFqn(0)` renders `[0]`. The key can also be a token, such as the value of a variable.
