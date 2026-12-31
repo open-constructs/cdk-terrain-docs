@@ -8,7 +8,7 @@ description: >-
 
 Terraform (or OpenTofu) stores [state](https://developer.hashicorp.com/terraform/language/state) about managed infrastructure to map real-world resources to the configuration, keep track of metadata, and improve performance. Terraform stores this state in a local file by default, but you can also use a Terraform [remote backend](https://developer.hashicorp.com/terraform/language/settings/backends/remote) to store state remotely.
 
-By default, `cdktn init` will configure a HCP Terraform workspace and a corresponding remote backend to store state for the new project. If you run `cdktn init --local` to configure your new project to use a local backend to store state, you can still [migrate the state](#migrate-local-state-storage-to-remote) to a remote backend later.
+By default, `cdktn init` configures a new project to use a local backend to store state. To configure a new project to use HCP Terraform as a remote backend instead, run `cdktn init --cloud`; for Terraform Enterprise, pass `--tfe-hostname` with your enterprise hostname. You can still [migrate the state](#migrate-local-state-storage-to-remote) to a remote backend later.
 
 You can configure your CDK Terrain (CDKTN) remote backend to be [HCP Terraform](https://cloud.hashicorp.com/products/terraform), another Terraform [supported backend](#supported-backends), or a custom location.
 

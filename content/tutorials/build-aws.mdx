@@ -31,12 +31,12 @@ mkdir learn-cdktn
 cd learn-cdktn
 ```
 
-Initialize the project using the AWS provider. When prompted, select your HCP Terraform organization and accept the default workspace name (`learn-cdktn`).
+Initialize the project using the AWS provider with the `--cloud` flag. When prompted, select your HCP Terraform organization and accept the default workspace name (`learn-cdktn`).
 
 <CodeGroup>
 
 ```shell-session TypeScript
-cdktn init --template="typescript" --providers="aws@~>4.0"
+cdktn init --template="typescript" --providers="aws@~>4.0" --cloud
 Detected Terraform Cloud token.
 ? Terraform Cloud Organization Name <YOUR_ORG>
 ? Terraform Cloud Workspace Name learn-cdktn
@@ -45,7 +45,7 @@ Your cdktn typescript project is ready!
 ```
 
 ```shell-session Python
-cdktn init --template="python" --providers="aws@~>4.0"
+cdktn init --template="python" --providers="aws@~>4.0" --cloud
 Detected Terraform Cloud token.
 ? Terraform Cloud Organization Name <YOUR_ORG>
 ? Terraform Cloud Workspace Name learn-cdktn
@@ -54,7 +54,7 @@ Your cdktn Python project is ready!
 ```
 
 ```shell-session Go
-cdktn init --template="go" --providers="aws@~>4.0"
+cdktn init --template="go" --providers="aws@~>4.0" --cloud
 Detected Terraform Cloud token.
 ? Terraform Cloud Organization Name <YOUR_ORG>
 ? Terraform Cloud Workspace Name learn-cdktn
@@ -63,7 +63,7 @@ Your cdktn go project is ready!
 ```
 
 ```shell-session C#
-cdktn init --template="csharp" --providers="aws@~>4.0"
+cdktn init --template="csharp" --providers="aws@~>4.0" --cloud
 Detected Terraform Cloud token.
 ? Terraform Cloud Organization Name <YOUR_ORG>
 ? Terraform Cloud Workspace Name learn-cdktn
@@ -72,7 +72,7 @@ Your cdktn csharp project is ready!
 ```
 
 ```shell-session Java
-cdktn init --template="java" --providers="aws@~>4.0"
+cdktn init --template="java" --providers="aws@~>4.0" --cloud
 Detected Terraform Cloud token.
 ? Terraform Cloud Organization Name <YOUR_ORG>
 ? Terraform Cloud Workspace Name learn-cdktn
@@ -82,7 +82,7 @@ Your cdktn java project is ready!
 
 </CodeGroup>
 
-<Tip>If you prefer to store state locally, re-run `cdktn init` with `--local` and skip configuring a remote backend in the next section.</Tip>
+<Tip>If you prefer to store state locally, omit `--cloud` and skip configuring a remote backend in the next section.</Tip>
 
 ## Define your CDK Terrain application
 

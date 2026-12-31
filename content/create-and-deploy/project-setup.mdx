@@ -46,7 +46,7 @@ A project that targets only OpenTofu [runs `tofu`](/cli-reference/cli-configurat
 The `typescript` template installs dependencies with npm. The `typescript-pnpm` template produces the same project managed by pnpm: it installs with `pnpm add`, pins the pnpm version in the `packageManager` field of `package.json`, runs the app with `pnpm exec tsx main.ts`, and does not need npm on your `PATH`. It requires pnpm 10.26 or newer.
 
 ```bash
-$ cdktn init --template="typescript-pnpm" --local
+$ cdktn init --template="typescript-pnpm"
 ```
 
 Commands that touch dependencies, such as `provider add` and `provider list`, use the package manager of the project they run in: the `packageManager` field in `package.json` first, then `pnpm-lock.yaml`, `.yarnrc.yml`, `yarn.lock` or `package-lock.json`. If the project's directory has none of these, CDKTN checks each parent directory, so a workspace member uses the package manager of the workspace root. If nothing matches, CDKTN uses npm.
@@ -59,15 +59,15 @@ Note: Even though the CDKTN Java template sets up the Gradle build system for pe
 
 ### Use a Local Backend
 
-Add the `--local` flag to created a scaffolded project that is pre-configured to use a [local backend](https://developer.hashicorp.com/terraform/language/settings/backends/local). This means that your application stores [Terraform state](https://developer.hashicorp.com/terraform/language/state) on your local machine and all Terraform operations run locally.
+By default, `cdktn init` creates a scaffolded project that is pre-configured to use a [local backend](https://developer.hashicorp.com/terraform/language/settings/backends/local). This means that your application stores [Terraform state](https://developer.hashicorp.com/terraform/language/state) on your local machine and all Terraform operations run locally. The `--local` flag is deprecated and can be omitted.
 
 ```
-$ cdktn init --template="typescript" --local
+$ cdktn init --template="typescript"
 ```
 
 ### Use HCP Terraform as a Remote Backend
 
-When you run `cdktn init` without the `--local` flag, CDKTN defaults to using HCP Terraform as a remote backend. This lets you store state and run Terraform operations remotely in HCP Terraform. Refer to [Set Up CDKTN With HCP Terraform](/create-and-deploy/hcp-terraform#set-up-cdktn-with-hcp-terraform) for details.
+To use HCP Terraform as a remote backend, run `cdktn init --cloud`. This lets you store state and run Terraform operations remotely in HCP Terraform. For Terraform Enterprise, pass `--tfe-hostname` with your enterprise hostname instead. Refer to [Set Up CDKTN With HCP Terraform](/create-and-deploy/hcp-terraform#set-up-cdktn-with-hcp-terraform) for details.
 
 ## Project Configuration
 
@@ -170,7 +170,7 @@ resource "random_pet" "server" {
 Run the command to convert the HCL project in a new folder.
 
 ```sh
-cdktn init --template=typescript --from-terraform-project /tmp/demo --local
+cdktn init --template=typescript --from-terraform-project /tmp/demo
 ```
 
 CDKTN bootstraps a Typescript project and generates the equivalent configuration in JSON.
