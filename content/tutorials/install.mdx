@@ -84,7 +84,8 @@ Options include:
   --template <name|url>   Built-in templates: csharp, go, java, python, python-pip, typescript, typescript-pnpm
   --project-name <text>   Project directory name
   --providers <list>      Comma-separated providers to preconfigure
-  --local                 Store Terraform state locally (default false)
+  --cloud                 Use Terraform Cloud (app.terraform.io) remote state storage
+  --tfe-hostname <host>   Use a Terraform Enterprise hostname for remote state storage
   --cdktn-version <tag>   CLI version to scaffold with
 ```
 
@@ -101,13 +102,12 @@ mkdir learn-cdktn-docker
 cd learn-cdktn-docker
 ```
 
-Initialize the project in your preferred language and add the Docker provider. The `--local` flag keeps Terraform state in the project directory, which is convenient for the quick start.
+Initialize the project in your preferred language and add the Docker provider. By default, `cdktn init` keeps Terraform state in the project directory, which is convenient for the quick start.
 
 <CodeGroup>
 
 ```shell-session TypeScript
-cdktn init --template=typescript --providers=kreuzwerker/docker --local
-Note: By supplying '--local' option you have chosen local storage mode.
+cdktn init --template=typescript --providers=kreuzwerker/docker
 ? Project Name learn-cdktn-docker
 ? Project Description A simple getting started project for cdktn.
 ? Do you want to start from an existing Terraform project? No
@@ -118,8 +118,7 @@ Your cdktn typescript project is ready!
 ```
 
 ```shell-session Python
-cdktn init --template=python --providers=kreuzwerker/docker --local
-Note: By supplying '--local' option you have chosen local storage mode.
+cdktn init --template=python --providers=kreuzwerker/docker
 ? Project Name learn-cdktn-docker
 ? Project Description A simple getting started project for cdktn.
 Creating a virtualenv for this project...
@@ -130,8 +129,7 @@ Your cdktn python project is ready!
 ```
 
 ```shell-session Go
-cdktn init --template=go --providers=kreuzwerker/docker --local
-Note: By supplying '--local' option you have chosen local storage mode.
+cdktn init --template=go --providers=kreuzwerker/docker
 ? Project Name learn-cdktn-docker
 ? Project Description A simple getting started project for cdktn.
 go: downloading github.com/aws/constructs-go/constructs/v10 v10.1.167
@@ -142,8 +140,7 @@ Your cdktn go project is ready!
 ```
 
 ```shell-session C#
-cdktn init --template=csharp --providers=kreuzwerker/docker --local
-Note: By supplying '--local' option you have chosen local storage mode.
+cdktn init --template=csharp --providers=kreuzwerker/docker
 ? Project Name learn-cdktn-docker
 ? Project Description A simple getting started project for cdktn.
 Determining projects to restore...
@@ -154,8 +151,7 @@ Your cdktn csharp project is ready!
 ```
 
 ```shell-session Java
-cdktn init --template=java --providers=kreuzwerker/docker --local
-Note: By supplying '--local' option you have chosen local storage mode.
+cdktn init --template=java --providers=kreuzwerker/docker
 ? Project Name learn-cdktn-docker
 ? Project Description A simple getting started project for cdktn.
 [INFO] Scanning for projects...

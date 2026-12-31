@@ -73,7 +73,7 @@ First use `cdktn login` to log into HCP Terraform or your Terraform Enterprise i
   </Tab>
 </Tabs>
 
-1. Run `cdktn init` without passing the `--local` flag. This creates a new template CDKTN project for your chosen programming language. It will be the basis for a new application with the necessary file structure for you to start defining infrastructure. If you're using Terraform Enterprise, you must also pass the `--tfe-hostname` flag with the hostname of your enterprise instance.
+1. Run `cdktn init --cloud`. This creates a new template CDKTN project for your chosen programming language. It will be the basis for a new application with the necessary file structure for you to start defining infrastructure. If you're using Terraform Enterprise, pass `--tfe-hostname` with the hostname of your enterprise instance instead of `--cloud`.
 2. Choose a project language and provide a project name and description.
 3. Select a HCP Terraform organization and a name for your workspace. CDKTN will create a [CloudBackend](https://developer.hashicorp.com/terraform/cli/cloud/settings#the-cloud-block) in your project.
 4. You can choose whether to send crash reports to the CDKTN team and select the providers you want to use.
