@@ -799,7 +799,7 @@ io.cdktn.cdktn-provider-ad (PREBUILT)
 
 ## provider add
 
-This command facilitates adding Terraform providers to a CDKTN project. If a [pre-built provider](/concepts/providers#install-pre-built-providers) is available for the CDKTN version you are using and the Terraform provider version you requested (if any), it will be installed with the package manager of your project, e.g. `npm install`, `pnpm add` or `dotnet add` depending on the language and, for TypeScript, the package manager the project uses (see [TypeScript package managers](/create-and-deploy/project-setup#typescript-package-managers)). Otherwise, the provider will be added to the `cdktf.json` config and `cdktn get` will be automatically invoked to generate [local provider bindings](/concepts/providers#add-provider-to-cdktn-json).
+This command facilitates adding Terraform providers to a CDKTN project. If a [pre-built provider](/concepts/providers#install-pre-built-providers) is available for the CDKTN version you are using and the Terraform provider version you requested (if any), it will be installed with the package manager of your project, e.g. `npm install`, `pnpm add` or `dotnet add` depending on the language and, for TypeScript, the package manager the project uses (see [TypeScript package managers](/create-and-deploy/project-setup#typescript-package-managers)). Otherwise, the provider will be added to the `cdktf.json` config and `cdktn get` will be automatically invoked to generate [local provider bindings](/concepts/providers#add-provider-to-cdktf-json).
 
 ```sh
 $ cdktn provider add --help
@@ -860,7 +860,7 @@ $ cdktn provider add registry.example.com/acme/my-provider
 
 This command lets you upgrade Terraform providers in a CDKTN project to the newest version compatible with your `cdktn` version. You can also optionally add a version constraint.
 
-If your project has the associated [pre-built provider](/concepts/providers#install-pre-built-providers) already installed, CDKTN updates the pre-built provider. Otherwise, CDKTN adds the provider to the `cdktf.json` configuration file and invokes `cdktn get` to generate [local provider bindings](/concepts/providers#add-provider-to-cdktn-json).
+If your project has the associated [pre-built provider](/concepts/providers#install-pre-built-providers) already installed, CDKTN updates the pre-built provider. Otherwise, CDKTN adds the provider to the `cdktf.json` configuration file and invokes `cdktn get` to generate [local provider bindings](/concepts/providers#add-provider-to-cdktf-json).
 
 ```sh
 $ cdktn provider upgrade --help
